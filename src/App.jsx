@@ -201,20 +201,35 @@ function HomePage() {
             .hero-track-x{display:flex;gap:.75rem;width:max-content;animation:heroX 55s linear infinite}
             .hero-track-x .hero-card{width:11.5rem}
             @keyframes heroX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-            @media (prefers-reduced-motion: reduce){.hero-track-up,.hero-track-down,.hero-track-x{animation:none}}
+            .hero-mosaic{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+            .hero-mcol{display:flex;flex-direction:column;gap:.6rem}
+            .hero-mcol img{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:1.1rem;border:1px solid rgba(255,255,255,.1)}
+            .hero-m1{animation:heroUp 38s linear infinite}
+            .hero-m2{animation:heroDown 44s linear infinite}
+            .hero-m3{animation:heroUp 50s linear infinite}
+            @media (prefers-reduced-motion: reduce){.hero-track-up,.hero-track-down,.hero-track-x,.hero-m1,.hero-m2,.hero-m3{animation:none}}
           `}</style>
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-14 pt-14 lg:min-h-[calc(100vh-112px)] lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-0">
+          <div aria-hidden="true" className="hero-mosaic pointer-events-none absolute inset-x-0 top-0 grid h-[58svh] grid-cols-3 gap-[.6rem] overflow-hidden px-3 lg:hidden">
+            {[['hero-m1', [HERO_COL_A[0], HERO_COL_A[1], HERO_COL_A[2]]], ['hero-m2', [HERO_COL_B[0], HERO_COL_B[1], HERO_COL_B[2]]], ['hero-m3', [HERO_COL_A[3], HERO_COL_A[4], HERO_COL_B[4]]]].map(([cls, items], k) => (
+              <div key={k} className={`hero-mcol ${cls}`}>
+                {[...items, ...items].map((c, i) => <img key={i} src={c.img} alt="" loading="eager" decoding="async" />)}
+              </div>
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/20 via-transparent to-[#0a0a0a]" />
+          </div>
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-12 pt-[35svh] sm:pt-[44svh] lg:min-h-[calc(100vh-112px)] lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-0 lg:pt-0">
             <div className="lg:col-span-5">
-              <h1 className="font-ui text-xs font-bold uppercase tracking-[0.35em] text-[#c5a059] sm:text-sm">
+              <h1 className="font-ui text-[11px] font-bold uppercase tracking-[0.24em] text-[#c5a059] sm:text-sm sm:tracking-[0.35em]">
                 <span className="sr-only">KRAFT Metalworks — </span>Confecții metalice la comandă
               </h1>
-              <p className="mt-6 text-[2.6rem] font-semibold leading-[1.05] text-[#f8f1e5] sm:text-6xl lg:text-[4.2rem]" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <p className="mt-6 text-[2.45rem] font-semibold leading-[1.05] text-[#f8f1e5] sm:text-6xl lg:text-[4.2rem]" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Metal făcut pe <span className="italic text-[#c5a059]">măsura</span> spațiului tău.
               </p>
-              <p className="mt-6 max-w-xl text-base leading-8 text-[#d8ccb6] sm:text-lg">
+              <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#d8ccb6] sm:hidden">Picioare de masă, feronerie, obiecte de design și piese după desen. Livrăm în toată România.</p>
+              <p className="mt-5 hidden max-w-xl text-[15px] leading-7 sm:block sm:text-lg sm:leading-8 text-[#d8ccb6] sm:text-lg">
                 Picioare și cadre de masă, feronerie de mobilier, obiecte de design și piese după desen, în unicat sau serie mică. Proiectate și realizate în Maramureș, livrate în toată România.
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
                 <a
                   href="#proiecte-custom"
                   onClick={scrollTo('proiecte-custom')}
@@ -229,7 +244,7 @@ function HomePage() {
                   Vezi colecția <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
-              <ul className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              <ul className="mt-7 grid max-w-lg grid-cols-3 sm:mt-10 gap-4 border-t border-white/10 pt-6">
                 {[['24h', 'preț și termen'], ['1 buc.', 'sau serie mică'], ['RO', 'livrare în toată țara']].map(([big, small]) => (
                   <li key={big}>
                     <p className="text-2xl font-semibold text-[#c5a059]" style={{ fontFamily: "'Playfair Display', serif" }}>{big}</p>
@@ -248,11 +263,6 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="hero-row -mx-6 overflow-hidden lg:hidden">
-              <div className="hero-track-x">
-                {[...HERO_COL_A, ...HERO_COL_B, ...HERO_COL_A, ...HERO_COL_B].map((c, i) => <HeroCard key={`x${i}`} {...c} eager={i < 3} />)}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -645,7 +655,7 @@ function HomePage() {
               <h2 className="text-4xl font-semibold leading-tight text-[#c5a059] sm:text-5xl">
                 Suntem la dispoziția ta.
               </h2>
-              <p className="mt-6 max-w-xl text-base leading-8 text-[#cfc5ad]">
+              <p className="mt-5 max-w-xl text-[15px] leading-7 sm:text-lg sm:leading-8 text-[#cfc5ad]">
                 Fie că ai o întrebare rapidă sau vrei să discuți un proiect, echipa KRAFT Metalworks îți răspunde prompt.
               </p>
             </div>
