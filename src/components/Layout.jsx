@@ -774,10 +774,6 @@ function SiteFooter() {
             {contactInfo.phone}
           </a>
           <span className="hidden text-[#b8ab95]/30 sm:inline">|</span>
-          <a href={telLink(contactInfo.phone2)} className="text-sm font-bold text-[#c5a059] transition-colors hover:text-[#e2bc77]">
-            {contactInfo.phone2}
-          </a>
-          <span className="hidden text-[#b8ab95]/30 sm:inline">|</span>
           <a href={`mailto:${contactInfo.email}`} className="text-sm font-bold text-[#c5a059] transition-colors hover:text-[#e2bc77]">
             {contactInfo.email}
           </a>

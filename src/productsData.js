@@ -31,7 +31,6 @@ export const categoryLabels = {
 
 export const contactInfo = {
   phone:    contact.phone,
-  phone2:   contact.phone2,
   email:    contact.email,
   address:  companyAddressLine(),
   schedule: contact.schedule,

@@ -32,7 +32,7 @@ function TermsContent() {
     <LegalLayout title="Termeni și condiții" path="/termeni-si-conditii">
       <h2>1. Cine suntem</h2>
       <p>
-        Site-ul kraftmetalworks.ro este operat de {companyLine()}. Ne poți contacta la {contact.phone}, {contact.phone2} sau{' '}
+        Site-ul kraftmetalworks.ro este operat de {companyLine()}. Ne poți contacta la {contact.phone} sau{' '}
         <a href={`mailto:${contact.email}`}>{contact.email}</a>, {contact.schedule}.
       </p>
 

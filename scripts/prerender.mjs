@@ -100,7 +100,7 @@ const llms = `# ${BRAND_NAME}
 > ${BRAND_NAME} este un brand românesc de piese metalice custom pentru interior și mobilier: picioare și cadre de masă, mobilier industrial și loft, feronerie și accesorii de mobilier, obiecte de design, în unicat sau serie mică pentru producători, designeri și arhitecți. Realizăm și debitare laser după desen, producție de serie (cadre de somiere) și, la cerere, porți, garduri și balustrade. Producție în ${location}; deservim Sighetu Marmației, Baia Mare, Cluj-Napoca, Transilvania și livrăm în toată România.
 
 Variante de nume: ${BRAND_ALT_NAMES.join(', ')}.
-Contact: ${contact.phone} · ${contact.phone2} · ${contact.email} · WhatsApp https://wa.me/${contact.whatsapp} · ${contact.schedule}.
+Contact: ${contact.phone} · ${contact.email} · WhatsApp https://wa.me/${contact.whatsapp} · ${contact.schedule}.
 Cotație pentru fișiere tehnice (DXF, DWG, STEP, PDF): în cel mult 24 de ore lucrătoare.
 
 ## Servicii B2B
@@ -143,7 +143,7 @@ ${BRAND_NAME} (${BRAND_ALT_NAMES.join(', ')}) este un brand românesc de confec�
 
 - Locație producție: ${location}, România
 - Arie deservită: ${serviceArea.join(', ')}; livrare națională
-- Telefon: ${contact.phone}, ${contact.phone2}
+- Telefon: ${contact.phone}
 - Email: ${contact.email}
 - WhatsApp: https://wa.me/${contact.whatsapp}
 - Program: ${contact.schedule}
