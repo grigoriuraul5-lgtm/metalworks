@@ -132,6 +132,50 @@ export default async function handler(req) {
       });
     }
 
+    // Confirmare automată către client (best-effort: dacă eșuează, cererea a ajuns oricum la tine).
+    if (replyTo) {
+      try {
+        const nume = fields.nume || fields.name || fields.Nume || '';
+        const summaryRows = Object.entries(fields)
+          .filter(([key]) => !key.startsWith('_') && !['pagina', 'email', 'gdpr', 'consimtamant', 'botcheck'].includes(key))
+          .slice(0, 12)
+          .map(
+            ([key, value]) =>
+              `<tr><td style="padding:6px 12px;color:#777;vertical-align:top;white-space:nowrap;">${escapeHtml(key)}</td><td style="padding:6px 12px;">${escapeHtml(String(value).slice(0, 400)).replace(/\n/g, '<br/>')}</td></tr>`
+          )
+          .join('');
+        const confirmHtml = `
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222;max-width:600px;">
+            <p>Bună${nume ? ' ' + escapeHtml(nume) : ''},</p>
+            <p>Am primit cererea ta și ne ocupăm de ea. <strong>Revenim cu preț și termen în cel mult 24 de ore lucrătoare.</strong></p>
+            <p style="margin:18px 0 6px;"><strong>Cum continuăm:</strong></p>
+            <ol style="margin:0 0 16px 18px;padding:0;">
+              <li>Verificăm cererea și, dacă e nevoie, te întrebăm detaliile care lipsesc (dimensiuni, finisaj, cantitate).</li>
+              <li>Îți trimitem oferta cu prețul final, costul transportului și termenul.</li>
+              <li>După ce accepți oferta, primești o proformă cu datele de plată. Comanda se lansează la achitarea avansului prin transfer bancar.</li>
+              <li>Realizăm piesa, o verificăm și o livrăm.</li>
+            </ol>
+            ${summaryRows ? `<p style="margin:18px 0 6px;"><strong>Ce ne-ai trimis:</strong></p><table style="border-collapse:collapse;font-size:13px;background:#f6f3ec;border-radius:6px;">${summaryRows}</table>` : ''}
+            <p style="margin-top:18px;">Dacă vrei să adaugi un desen sau o poză, răspunde direct la acest email sau scrie-ne pe WhatsApp la <a href="https://wa.me/40746333104">0746 333 104</a>.</p>
+            <p>Mulțumim,<br/><strong>KRAFT Metalworks</strong><br/><a href="https://www.kraftmetalworks.ro">kraftmetalworks.ro</a> · 0746 333 104</p>
+            <p style="font-size:12px;color:#888;">Acest mesaj confirmă primirea cererii și nu reprezintă o ofertă sau un contract.</p>
+          </div>`;
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from: 'KRAFT Metalworks <site@kraftmetalworks.ro>',
+            to: [replyTo],
+            reply_to: TO_EMAIL,
+            subject: 'Am primit cererea ta — KRAFT Metalworks',
+            html: confirmHtml,
+          }),
+        });
+      } catch {
+        // ignorăm: confirmarea clientului nu trebuie să blocheze trimiterea cererii
+      }
+    }
+
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
