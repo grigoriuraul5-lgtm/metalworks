@@ -768,7 +768,7 @@ function SiteFooter() {
   return (
     <footer className="border-t border-white/10 bg-[#0a0a0a] px-6 pb-28 pt-10 md:pb-10 lg:px-8">
       <div className="mx-auto max-w-7xl flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p className="text-sm text-[#b8ab95]">© {new Date().getFullYear()} KRAFT METALWORKS · Fabricat în România · Calitate Industrială Fără Compromis</p>
+        <p className="text-sm text-[#b8ab95]">© {new Date().getFullYear()} KRAFT METALWORKS · Confecții metalice la comandă · Livrare în toată România</p>
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
           <a href={telLink(contactInfo.phone)} className="text-sm font-bold text-[#c5a059] transition-colors hover:text-[#e2bc77]">
             {contactInfo.phone}

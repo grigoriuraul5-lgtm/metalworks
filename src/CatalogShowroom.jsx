@@ -789,38 +789,21 @@ export function CatalogShowroom({ onAddToCart, onRequestQuote }) {
         />
       )}
 
-      <section id="collection" ref={sectionRef} className="border-t border-white/10 px-5 py-20 lg:px-8">
+      <section id="collection" ref={sectionRef} className="border-t border-white/10 px-5 py-12 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
 
           {/* ── Section header ── */}
-          <div className="mb-10 max-w-3xl">
-            <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[#c5a059]">Showroom Interactiv</p>
-            <h2 className="text-4xl font-semibold leading-tight text-[#c5a059] sm:text-5xl">
-              Catalog Produse de Serie & Sursă de Inspirație.
+          <div className="mb-7 max-w-3xl sm:mb-10">
+            <p className="mb-3 text-[11px] uppercase tracking-[0.3em] text-[#c5a059] sm:text-sm sm:tracking-[0.35em]">Showroom interactiv</p>
+            <h2 className="text-[2.1rem] font-semibold leading-[1.1] text-[#c5a059] sm:text-5xl">
+              Colecția de serie.
             </h2>
-            <a href="/picioare-masa-metalice" className="mt-4 inline-block text-xs uppercase tracking-[0.25em] text-[#c5a059] underline decoration-[#c5a059]/30 underline-offset-4 hover:decoration-[#c5a059]">
-              Toate picioarele de masă metalice, cu prețuri →
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[#cfc5ad]/90 sm:mt-6 sm:text-base sm:leading-8">
+              Modele cu preț, gata de comandat. Ai altă dimensiune sau alt desen? Le facem custom, cu preț și termen în 24 de ore.
+            </p>
+            <a href="/picioare-masa-metalice" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#c5a059]/50 px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-[#c5a059] transition hover:bg-[#c5a059] hover:text-[#0a0a0a]">
+              Picioare de masă, cu prețuri →
             </a>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[#cfc5ad]/90">
-              Produsele afișate reprezintă doar o parte din capacitatea tehnică și viziunea echipei noastre.
-              Dincolo de modelele de serie, suntem gata să transpunem în realitate orice schiță sau idee custom,
-              asigurând finisaje de lux și o execuție impecabilă.
-            </p>
-          </div>
-
-          {/* ── Info banner ── */}
-          <div className="mb-10 rounded-2xl border border-[#c5a059]/20 bg-[#c5a059]/5 p-5 sm:p-6">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#c5a059]">
-              Producție proprie · Livrare rapidă în toată țara
-            </p>
-            <p className="text-sm leading-7 text-[#cfc5ad]">
-              Aceasta este o parte din proiectele în serie pe care le putem produce prin inginerie avansată
-              și design de precizie, livrate rapid în toată țara. Considerați această colecție atât un loc
-              de comandă directă, cât și o sursă de inspirație: dacă aveți nevoie de alte dimensiuni sau
-              modele, putem realiza pe comandă{' '}
-              <span className="font-semibold text-[#c5a059]">CUSTOM</span> aproape orice vă doriți,
-              într-un timp extrem de scurt.
-            </p>
           </div>
 
           {/* ── Mobile: dropdown ── */}

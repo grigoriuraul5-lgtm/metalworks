@@ -52,6 +52,11 @@ import hsCasa from './assets/randari-noi/masa-casa-maramures.jpg';
 import hsMasuta from './assets/randari-noi/masuta-cafea-x.jpg';
 import hsSuporti from './assets/randari-noi/suporti-raft.jpg';
 import hsGratarLac from './assets/randari-noi/gratar-lac.jpg';
+import catLaser from './assets/randari-noi/debitare-laser.jpg';
+import catAbkant from './assets/randari-noi/abkant-cnc.jpg';
+import catSudura from './assets/randari-noi/sudura-cadru.jpg';
+import catScari from './assets/randari-noi/scari-balustrade.jpg';
+import catSerie from './assets/lucrari-noi/cadre-ambalate.jpg';
 
 const HERO_COL_A = [
   { img: lsMasa, label: 'Picioare de masă', href: '/picioare-masa-metalice', alt: 'Masă din stejar pe picioare metalice X' },
@@ -111,14 +116,14 @@ const portfolioImages = [
 ];
 
 const TOP_CATEGORIES = [
-  ['Picioare de masă', '/picioare-masa-metalice'],
-  ['Mobilier industrial', '/mobilier-metalic-industrial'],
-  ['Feronerie custom', '/feronerie-accesorii-metalice'],
-  ['Obiecte de design', '/obiecte-design-metal'],
-  ['Pereți loft', '/pereti-despartitori-metalici-loft'],
-  ['Serie mică pentru producători', '/somiere-metalice-serie'],
-  ['Piese după desen', '/debitare-laser-teava-tabla'],
-  ['Scări și balustrade', '/scari-metalice'],
+  ['Picioare de masă', '/picioare-masa-metalice', lsMasa],
+  ['Mobilier industrial', '/mobilier-metalic-industrial', hsCafenea],
+  ['Feronerie custom', '/feronerie-accesorii-metalice', lsManere],
+  ['Obiecte de design', '/obiecte-design-metal', lsRaft],
+  ['Pereți loft', '/pereti-despartitori-metalici-loft', lsLoft],
+  ['Serie mică pentru producători', '/somiere-metalice-serie', catSerie],
+  ['Piese după desen', '/debitare-laser-teava-tabla', catLaser],
+  ['Scări și balustrade', '/scari-metalice', catScari],
 ];
 
 const CUSTOM_WORK = [
@@ -146,6 +151,7 @@ const CUSTOM_WORK = [
 function HomePage() {
   const { addToCart, requestQuote } = useShop();
   const [portfolioExpanded, setPortfolioExpanded] = useState(false);
+  const [workExpanded, setWorkExpanded] = useState(false);
   const [consultStatus, setConsultStatus] = useState('idle'); // idle | sending | sent | error
   const [proiectStatus, setProiectStatus] = useState('idle'); // idle | sending | sent | error
 
@@ -266,29 +272,25 @@ function HomePage() {
           </div>
         </section>
 
-        <nav aria-label="Ce producem" className="border-y border-white/10 bg-[#0d0d0d] px-6 py-8 lg:px-8">
-          <div className="mx-auto flex max-w-7xl flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
-            <p className="shrink-0 text-xs uppercase tracking-[0.3em] text-[#c5a059]">Ce producem</p>
-            <ul className="flex flex-wrap gap-2.5">
-              {TOP_CATEGORIES.map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-xs uppercase tracking-[0.15em] text-[#d8ccb6] transition hover:border-[#c5a059]/60 hover:text-[#c5a059]"
-                  >
-                    {label}
+        <nav aria-label="Ce producem" className="border-y border-white/10 bg-[#0d0d0d] py-8 sm:py-12">
+          <style>{`.cat-rail{scroll-padding-left:1.5rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.cat-rail>li{scroll-snap-align:start}`}</style>
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-5 flex items-end justify-between gap-4 px-6 lg:px-8">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#c5a059] sm:text-xs">Ce producem</p>
+              <a href="#proiecte-custom" onClick={scrollTo('proiecte-custom')} className="whitespace-nowrap text-[11px] uppercase tracking-[0.2em] text-[#c5a059] underline decoration-[#c5a059]/30 underline-offset-4">Vezi tot →</a>
+            </div>
+            <ul className="cat-rail hide-scrollbar flex gap-3 overflow-x-auto px-6 pb-1 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-8">
+              {TOP_CATEGORIES.map(([label, href, img]) => (
+                <li key={label} className="w-[9.25rem] shrink-0 sm:w-[11.5rem] lg:w-auto">
+                  <a href={href} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl border border-white/10 lg:aspect-[4/3]">
+                    <img src={img} alt={label} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 pt-16">
+                      <span className="block text-[13px] font-semibold leading-tight text-[#f8f1e5] sm:text-sm">{label}</span>
+                      <span className="mt-1.5 block text-[10px] uppercase tracking-[0.22em] text-[#c5a059]">Vezi →</span>
+                    </span>
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#proiecte-custom"
-                  onClick={scrollTo('proiecte-custom')}
-                  className="inline-flex rounded-full border border-[#c5a059]/60 px-4 py-2.5 text-xs uppercase tracking-[0.15em] text-[#c5a059] transition hover:bg-[#c5a059] hover:text-[#0a0a0a]"
-                >
-                  Vezi tot ce facem →
-                </a>
-              </li>
             </ul>
           </div>
         </nav>
@@ -300,10 +302,10 @@ function HomePage() {
             <div className="mb-14 max-w-3xl">
               <p className="mb-4 text-sm uppercase tracking-[0.35em] text-[#c5a059]">Proiecte Arhitecturale / B2B</p>
               <h2 className="text-4xl font-semibold leading-tight text-[#c5a059] sm:text-5xl">
-                Consultanță Tehnică pentru Proiecte de Scară Mare.
+                Proiecte pentru arhitecți și designeri.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[#cfc5ad]">
-                Colaborăm direct cu arhitecți, designeri și dezvoltatori imobiliari. Trimite detaliile proiectului și primești o propunere tehnică detaliată în 24 de ore.
+                Trimite desenul sau detaliile proiectului și primești o propunere scrisă, cu preț și termen, în 24 de ore.
               </p>
               <nav aria-label="Servicii" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.25em]">
                 {[
@@ -335,19 +337,19 @@ function HomePage() {
                   <div className="rounded-3xl border border-white/5 bg-white/10 p-5 backdrop-blur-md">
                     <div className="flex items-center gap-3 text-[#c5a059]">
                       <Sparkles className="h-4 w-4" />
-                      <span className="uppercase tracking-[0.25em] text-xs">Finitură premium</span>
+                      <span className="uppercase tracking-[0.25em] text-xs">Orice culoare RAL</span>
                     </div>
                     <p className="mt-3 text-sm leading-6 text-[#cfc5ad]">
-                      Metal periat, tonuri profunde și reflexii discrete pentru fiecare proiect.
+                      Vopsire electrostatică în culoarea proiectului tău.
                     </p>
                   </div>
                   <div className="rounded-3xl border border-white/5 bg-white/10 p-5 backdrop-blur-md">
                     <div className="flex items-center gap-3 text-[#c5a059]">
                       <Shield className="h-4 w-4" />
-                      <span className="uppercase tracking-[0.25em] text-xs">Infrastructură robustă</span>
+                      <span className="uppercase tracking-[0.25em] text-xs">Desen sau doar idee</span>
                     </div>
                     <p className="mt-3 text-sm leading-6 text-[#cfc5ad]">
-                      Standarde industriale și control de calitate pentru proiecte de scară mare.
+                      Pornim de la desenul tău. Dacă ai doar ideea, facem noi modelul 3D.
                     </p>
                   </div>
                 </div>
@@ -437,23 +439,31 @@ function HomePage() {
             <div className="space-y-6">
               <p className="text-sm uppercase tracking-[0.35em] text-[#c5a059]">Despre noi</p>
               <h2 className="text-4xl font-semibold leading-tight text-[#c5a059] sm:text-5xl">
-                Fabricație românească cu suflet industrial.
+                Din desenul tău, în metal.
               </h2>
               <p className="max-w-2xl text-base leading-8 text-[#cfc5ad]">
-                KRAFT Metalworks combină rafinamentul estetic cu precizia ingineriei metalice. Fiecare componentă este evaluată pentru funcționalitate, durabilitate și impact vizual.
+                Proiectăm piesa și o livrăm în toată România, cu un singur om de contact.
               </p>
               <a href="#proiecte-custom" className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[#c5a059] underline decoration-[#c5a059]/40 underline-offset-4 transition hover:decoration-[#c5a059]">
                 Vezi portofoliul nostru <ArrowRight className="h-4 w-4" />
               </a>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-3 gap-2.5 sm:col-span-2 sm:gap-4">
+                {[[catLaser, 'Debitare laser'], [catAbkant, 'Îndoire CNC'], [catSudura, 'Sudură']].map(([img, cap]) => (
+                  <figure key={cap} className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 sm:rounded-3xl">
+                    <img src={img} alt={cap} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-2.5 pt-10 text-[10px] uppercase tracking-[0.2em] text-[#f8f1e5] sm:p-4 sm:text-xs">{cap}</figcaption>
+                  </figure>
+                ))}
+              </div>
               <div className="rounded-3xl border border-white/5 bg-white/10 p-8 backdrop-blur-md">
                 <p className="text-sm uppercase tracking-[0.25em] text-[#c5a059]">Tot procesul, într-un singur loc</p>
                 <p className="mt-4 text-sm leading-7 text-[#cfc5ad]">Debitare laser, îndoire CNC, sudură și vopsire, cu un singur om de contact de la schiță până la livrare.</p>
               </div>
               <div className="rounded-3xl border border-white/5 bg-white/10 p-8 backdrop-blur-md">
-                <p className="text-sm uppercase tracking-[0.25em] text-[#c5a059]">Verificat înainte de livrare</p>
-                <p className="mt-4 text-sm leading-7 text-[#cfc5ad]">Fiecare piesă este verificată dimensional și la finisaj înainte de livrare, după desenul de execuție aprobat de tine.</p>
+                <p className="text-sm uppercase tracking-[0.25em] text-[#c5a059]">Preț scris, pe fiecare reper</p>
+                <p className="mt-4 text-sm leading-7 text-[#cfc5ad]">Trimiți desenul sau o poză și primești oferta detaliată, cu preț și termen, în 24 de ore.</p>
               </div>
             </div>
           </div>
@@ -496,8 +506,8 @@ function HomePage() {
               <div className="mb-16">
                 <p className="mb-5 text-sm uppercase tracking-[0.3em] text-[#c5a059]">Ce putem face la comandă</p>
                 <ul className="flex flex-wrap gap-2.5">
-                  {CUSTOM_WORK.map(([label, href]) => (
-                    <li key={label}>
+                  {CUSTOM_WORK.map(([label, href], idx) => (
+                    <li key={label} className={!workExpanded && idx >= 8 ? 'hidden sm:block' : undefined}>
                       <a
                         href={href}
                         className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-xs uppercase tracking-[0.15em] text-[#d8ccb6] transition hover:border-[#c5a059]/60 hover:text-[#c5a059]"
@@ -507,6 +517,15 @@ function HomePage() {
                     </li>
                   ))}
                 </ul>
+                {!workExpanded && (
+                  <button
+                    type="button"
+                    onClick={() => setWorkExpanded(true)}
+                    className="mt-4 inline-flex rounded-full border border-[#c5a059]/60 px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-[#c5a059] transition hover:bg-[#c5a059] hover:text-[#0a0a0a] sm:hidden"
+                  >
+                    Vezi toate ({CUSTOM_WORK.length}) ▾
+                  </button>
+                )}
                 <p className="mt-6 text-sm leading-7 text-[#cfc5ad]/80">
                   Nu e în listă? Dacă e din metal, probabil îl putem face.{' '}
                   <a href="/confectii-metalice-la-comanda" className="text-[#c5a059] underline decoration-[#c5a059]/30 underline-offset-4 hover:decoration-[#c5a059]">
